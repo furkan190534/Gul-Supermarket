@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A grocery product available in the supermarket.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "object",
+          "description": "Multilingual name of the product.",
+          "properties": {
+            "tr": { "type": "string" },
+            "de": { "type": "string" },
+            "en": { "type": "string" }
+          },
+          "required": ["tr", "de", "en"]
+        },
+        "price": { "type": "number", "description": "Price in Euro." },
+        "stock": { "type": "number", "description": "Current stock level." },
+        "salesCount": { "type": "number", "description": "Total number of sales for this product." },
+        "imageUrl": { "type": "string", "description": "URL to the product image." },
+        "category": { "type": "string", "description": "Product category." },
+        "isToday": { "type": "boolean", "description": "Whether the product is featured for today." },
+        "isNew": { "type": "boolean", "description": "Whether the product is a new arrival." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "reviews": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "userName": { "type": "string" },
+              "rating": { "type": "number" },
+              "comment": { "type": "string" },
+              "createdAt": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      },
+      "required": ["name", "price", "imageUrl", "category", "stock"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "A campaign banner for the homepage.",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string" },
+        "link": { "type": "string" },
+        "title": {
+          "type": "object",
+          "properties": {
+            "tr": { "type": "string" },
+            "de": { "type": "string" },
+            "en": { "type": "string" }
+          }
+        },
+        "active": { "type": "boolean" }
+      },
+      "required": ["imageUrl", "active"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order.",
+      "type": "object",
+      "properties": {
+        "items": { "type": "array", "items": { "type": "object" } },
+        "total": { "type": "number" },
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "note": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["items", "total", "name", "address", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A push notification record.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "target": { "type": "string", "enum": ["all", "segment"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "target", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile and FCM tokens.",
+      "type": "object",
+      "properties": {
+        "fcmToken": { "type": "string" },
+        "role": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Bundle": {
+      "title": "Bundle",
+      "description": "A package of multiple products.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "object",
+          "description": "Multilingual name of the bundle.",
+          "properties": {
+            "tr": { "type": "string" },
+            "de": { "type": "string" },
+            "en": { "type": "string" }
+          },
+          "required": ["tr", "de", "en"]
+        },
+        "productIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of product IDs included in the bundle."
+        },
+        "price": { "type": "number", "description": "Total price of the bundle." }
+      },
+      "required": ["name", "productIds", "price"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of products."
+    },
+    "/bundles/{bundleId}": {
+      "schema": "Bundle",
+      "description": "Collection of bundles."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of orders."
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Collection of notifications."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of users."
+    },
+    "/banners/{bannerId}": {
+      "schema": "Banner",
+      "description": "Collection of homepage banners."
+    }
+  }
+}

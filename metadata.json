@@ -1,0 +1,5 @@
+{
+  "name": "GUL SUPERMARKET",
+  "description": "Minimal grocery app for GUL SUPERMARKET in Austria. Support for TR, DE, EN and WhatsApp ordering.",
+  "requestFramePermissions": ["camera"]
+}
